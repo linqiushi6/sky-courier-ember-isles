@@ -72,11 +72,15 @@ Screenshot scenes are reproducible with `?shot=title`, `?shot=play`,
 
 ## Tuning note
 
-First playtest pass: mouse steering felt twitchy at cruise, so roll
-response was softened and turn rate now scales with airspeed; ring
-capture radius was widened slightly and the stall warning added after
-two unrecoverable slow climbs. Parcel parachute drag was increased so
-drops land closer to the aim point instead of sailing past villages.
+Playtest passes: the camera basis was corrected after the first render
+tilted the horizon, island peaks were lowered so the ring route clears
+the terrain with margin, and houses/clouds were shrunk to read at
+distance. Cruise equilibrium was retuned (less thrust, more drag) so
+the plane settles near 130 kt at part throttle and the sunset approach
+can be flown slowly without floating; fuel burn was eased to match.
+Parcel parachute drag keeps drops landing close to the aim point
+instead of sailing past villages, and hard banks now shed wingtip
+vortices so turn discipline is visible.
 
 ## License
 

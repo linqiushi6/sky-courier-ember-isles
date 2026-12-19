@@ -303,11 +303,11 @@ function updateFlight(dt) {
   if (keys.has("shift")) p.throttle = clamp(p.throttle + dt * 0.55, 0, 1);
   if (keys.has("control")) p.throttle = clamp(p.throttle - dt * 0.55, 0, 1);
   if (state.fuel <= 0) p.throttle = 0;
-  const thrust = p.throttle * 62;
-  const drag = 0.0016 * p.speed * p.speed + Math.abs(p.roll) * 9;
+  const thrust = p.throttle * 54;
+  const drag = 0.0019 * p.speed * p.speed + Math.abs(p.roll) * 9;
   const gravityAlongPath = Math.sin(p.pitch) * 46;
   p.speed = clamp(p.speed + (thrust - drag - gravityAlongPath) * dt, 18, WORLD.maxSpeed);
-  state.fuel = Math.max(0, state.fuel - dt * (0.16 + p.throttle * 0.62));
+  state.fuel = Math.max(0, state.fuel - dt * (0.13 + p.throttle * 0.52));
 
   // --- Stall: below flying speed the nose drops and lift fades.
   const stalled = p.speed < WORLD.stallSpeed;
@@ -383,6 +383,19 @@ function updateFlight(dt) {
     }
   } else if (p.agl > 60) {
     state.landed = false;
+  }
+
+  // Wingtip vortices stream off the tips in a hard bank.
+  if (Math.abs(p.roll) > 0.55 && Math.random() < dt * 26) {
+    const side = p.roll > 0 ? -1 : 1;
+    burst(
+      p.x + Math.cos(p.heading) * side * 46,
+      p.y - 4,
+      p.z - Math.sin(p.heading) * side * 46,
+      "rgba(255,255,255,0.85)",
+      2,
+      7,
+    );
   }
 
   checkRingPass();
